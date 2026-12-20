@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "optimize:images": "node scripts/optimize-screenshots.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.0",
@@ -24,6 +25,7 @@
     "@astrojs/check": "^0.9.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "sharp": "^0.35.5",
     "typescript": "^5.9.0"
   },
   "allowScripts": {

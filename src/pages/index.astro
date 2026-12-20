@@ -28,8 +28,8 @@ const steps = [
       <div class="min-w-0">
         <div class="hero-art" aria-label="Capturas de MiniPOS en móviles">
           <div class="hero-art-halo" aria-hidden="true"></div>
-          <PhoneMockup id="mockup-portada-resumen" screen="Resumen" className="hero-phone-back" />
-          <PhoneMockup id="mockup-portada-venta" screen="Venta" screenshotSrc="/screenshots/ventaprinc.jpg" className="hero-phone-front" />
+          <PhoneMockup id="mockup-portada-resumen" screen="Resumen" className="hero-phone-back" eager />
+          <PhoneMockup id="mockup-portada-venta" screen="Venta" screenshotSrc="/screenshots/ventaprinc" className="hero-phone-front" priority />
         </div>
         <p class="relative z-10 mx-auto mt-6 max-w-xl text-center text-base leading-7 text-muted sm:mt-12 sm:text-lg sm:leading-8">Registra ventas, consulta existencias y revisa tu IPV, incluso sin conexión continua.</p>
         <p class="relative z-10 mt-4 text-center text-sm leading-6 text-muted">Prueba gratis durante 30 días.</p>
@@ -59,7 +59,7 @@ const steps = [
     </div>
   </section>
 
-  <section id="capturas" class="bg-white"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:py-24"><PreviewGallery client:load /></div></section>
+  <section id="capturas" class="bg-white"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:py-24"><PreviewGallery client:visible /></div></section>
 
   <section id="contacto" class="contact-section overflow-hidden text-white">
     <div class="relative mx-auto max-w-3xl px-4 py-16 text-center sm:px-8 lg:py-24">

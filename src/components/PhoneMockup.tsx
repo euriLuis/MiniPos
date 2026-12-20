@@ -1,22 +1,22 @@
 type Screen = 'Venta' | 'Resumen' | 'Escáner' | 'IPV' | 'Inventario' | 'Historial';
 
 export const screenshots: Record<Screen, string> = {
-  Venta: '/screenshots/venta.jpg',
-  Resumen: '/screenshots/resumen.jpg',
-  Escáner: '/screenshots/escaner.jpg',
-  IPV: '/screenshots/ipv.jpg',
-  Inventario: '/screenshots/inventario.jpg',
-  Historial: '/screenshots/historial.jpg',
+  Venta: '/screenshots/venta',
+  Resumen: '/screenshots/resumen',
+  Escáner: '/screenshots/escaner',
+  IPV: '/screenshots/ipv',
+  Inventario: '/screenshots/inventario',
+  Historial: '/screenshots/historial',
 };
 
-export default function PhoneMockup({ id, screen, className = '', screenshotSrc }: { id: string; screen: Screen; className?: string; screenshotSrc?: string }) {
+export default function PhoneMockup({ id, screen, className = '', screenshotSrc, eager = false, priority = false }: { id: string; screen: Screen; className?: string; screenshotSrc?: string; eager?: boolean; priority?: boolean }) {
   const screenshot = screenshotSrc ?? screenshots[screen];
 
   return <div id={id} className={`phone-mockup ${className}`} aria-label={`${screen} de MiniPOS, ${screenshot ? 'captura de la app' : 'vista ilustrativa'}`}>
     <div className="phone-screen">
       {!screenshot && <div className="phone-status"><span>9:41</span><span>●●● ▰</span></div>}
       <div className="phone-camera" aria-hidden="true" />
-      {screenshot ? <img className="phone-screenshot" src={screenshot} alt={`Pantalla ${screen} de MiniPOS`} /> : <div className="phone-demo">
+      {screenshot ? <img className="phone-screenshot" src={`${screenshot}-400.webp`} srcSet={`${screenshot}-400.webp 400w, ${screenshot}-720.webp 720w`} sizes="(max-width: 639px) 220px, 260px" width="400" height="875" loading={eager || priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async" alt={`Pantalla ${screen} de MiniPOS`} /> : <div className="phone-demo">
         <div className="phone-appbar"><img src="/app-icon.webp" width="27" height="27" alt="" /><span>MiniPOS</span><span className="phone-appbar-dot" /></div>
         <div className="phone-content">
           <p className="phone-eyebrow">{{ Venta: 'PUNTO DE VENTA', Resumen: 'TU NEGOCIO', Escáner: 'ESCÁNER', IPV: 'CONTROL DE EXISTENCIAS', Inventario: 'PRODUCTOS', Historial: 'ACTIVIDAD' }[screen]}</p>

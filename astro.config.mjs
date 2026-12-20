@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://minipos.dev',
+  build: { inlineStylesheets: 'always' },
   integrations: [react()],
   adapter: vercel({ webAnalytics: { enabled: true } }),
   vite: { plugins: [tailwindcss()] },
