@@ -81,6 +81,7 @@ button, a, summary { touch-action: manipulation; }
 .feature-icon { display: inline-flex; width: 68px; height: 68px; align-items: center; justify-content: center; border-radius: 50%; background: #ece5ff; }
 .feature-item:nth-child(2) .feature-icon { background: #e6ddff; }
 .feature-item:nth-child(3) .feature-icon { background: #e8e0ff; }
+.feature-item:nth-child(2) .feature-icon, .feature-item:nth-child(3) .feature-icon { color: #6031e8; }
 .feature-item:nth-child(4) .feature-icon { background: #eee8ff; }
 .steps-section { background: #eae4f8; }
 .steps-art { position: relative; width: 100%; max-width: 520px; min-height: 560px; margin: auto; perspective: 1000px; }
